@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { usePatients, blankPatient } from "../context/PatientsContext";
 import StatusPill from "../components/StatusPill";
 import PatientFormDialog from "../components/patient-form/PatientFormDialog";
+import CaseDialog from "../components/CaseDialog";
 
 export default function PatientsPage() {
   const { patients, addPatient, updatePatient, createCase } = usePatients();
   const [query, setQuery] = useState("");
   const [viewing, setViewing] = useState(null);
   const [formState, setFormState] = useState(null); // { mode: 'create' | 'edit', data }
+  const [casePatient, setCasePatient] = useState(null);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -44,8 +46,14 @@ export default function PatientsPage() {
   }
 
   function handleCreateCase(patient) {
-    createCase(patient.id);
-    setToast(`Case created for ${patient.name}.`);
+    setCasePatient(patient);
+  }
+
+  function handleSaveCase() {
+    createCase(casePatient.id);
+    const patientName = casePatient.name;
+    setCasePatient(null);
+    setToast(`Case created for ${patientName}.`);
   }
 
   return (
@@ -240,6 +248,18 @@ export default function PatientsPage() {
           initialData={formState.data}
           onSave={handleSave}
           onClose={() => setFormState(null)}
+        />
+      )}
+
+      {casePatient && (
+        <CaseDialog
+          patient={casePatient}
+          onClose={() => setCasePatient(null)}
+          onSave={handleSaveCase}
+          onEditPatient={() => {
+            setCasePatient(null);
+            openEdit(casePatient);
+          }}
         />
       )}
 
