@@ -15,10 +15,22 @@ export const patients = [
     notes: "Routine follow-up for hypertension management.",
     caseCount: 0,
     phones: [
-      { id: "ph-1", number: "+92 300 1234567", label: "Mobile", isDefault: true },
+      {
+        id: "ph-1",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "300 1234567",
+        usage: "Mobile",
+        effectiveFrom: "2026-01-10",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
     ],
-    relation: { name: "Kamran Raza", relationType: "Spouse", phone: "+92 300 7654321" },
-    identity: { cnic: "42101-1234567-1", ssn: "" },
+    relations: [
+      { id: "rel-1", relationType: "Spouse", name: "Kamran Raza", email: "", phone: "+92 300 7654321" },
+    ],
+    identities: [{ id: "id-1", type: "CNIC", value: "42101-1234567-1" }],
   },
   {
     id: "p-1002",
@@ -32,11 +44,33 @@ export const patients = [
     notes: "Elevated blood pressure readings at last two visits.",
     caseCount: 1,
     phones: [
-      { id: "ph-2", number: "+92 301 2345678", label: "Mobile", isDefault: true },
-      { id: "ph-3", number: "+92 21 34567890", label: "Home", isDefault: false },
+      {
+        id: "ph-2",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "301 2345678",
+        usage: "Mobile",
+        effectiveFrom: "2025-11-02",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
+      {
+        id: "ph-3",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "21 34567890",
+        usage: "Home",
+        effectiveFrom: "2025-11-02",
+        effectiveTo: "",
+        isPreferred: false,
+        details: "Landline, evenings only",
+      },
     ],
-    relation: { name: "Ayesha Sheikh", relationType: "Daughter", phone: "+92 301 9988776" },
-    identity: { cnic: "42201-2345678-3", ssn: "" },
+    relations: [
+      { id: "rel-2", relationType: "Daughter", name: "Ayesha Sheikh", email: "ayesha.sheikh@example.com", phone: "+92 301 9988776" },
+    ],
+    identities: [{ id: "id-2", type: "CNIC", value: "42201-2345678-3" }],
   },
   {
     id: "p-1003",
@@ -50,10 +84,20 @@ export const patients = [
     notes: "Awaiting lab results from previous visit.",
     caseCount: 0,
     phones: [
-      { id: "ph-4", number: "+92 302 3456789", label: "Mobile", isDefault: true },
+      {
+        id: "ph-4",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "302 3456789",
+        usage: "Mobile",
+        effectiveFrom: "2026-06-28",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
     ],
-    relation: { name: "", relationType: "", phone: "" },
-    identity: { cnic: "", ssn: "" },
+    relations: [],
+    identities: [],
   },
   {
     id: "p-1004",
@@ -67,10 +111,20 @@ export const patients = [
     notes: "Annual physical, no active concerns.",
     caseCount: 0,
     phones: [
-      { id: "ph-5", number: "+92 303 4567890", label: "Mobile", isDefault: true },
+      {
+        id: "ph-5",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "303 4567890",
+        usage: "Mobile",
+        effectiveFrom: "2026-07-30",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
     ],
-    relation: { name: "", relationType: "", phone: "" },
-    identity: { cnic: "35202-4567890-5", ssn: "" },
+    relations: [],
+    identities: [{ id: "id-4", type: "CNIC", value: "35202-4567890-5" }],
   },
   {
     id: "p-1005",
@@ -84,11 +138,33 @@ export const patients = [
     notes: "Type 2 diabetes, on stable medication.",
     caseCount: 2,
     phones: [
-      { id: "ph-6", number: "+92 304 5678901", label: "Mobile", isDefault: true },
-      { id: "ph-7", number: "+92 42 35678901", label: "Work", isDefault: false },
+      {
+        id: "ph-6",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "304 5678901",
+        usage: "Mobile",
+        effectiveFrom: "2025-05-19",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
+      {
+        id: "ph-7",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "42 35678901",
+        usage: "Work",
+        effectiveFrom: "2025-05-19",
+        effectiveTo: "",
+        isPreferred: false,
+        details: "",
+      },
     ],
-    relation: { name: "Omar Malik", relationType: "Son", phone: "+92 304 1122334" },
-    identity: { cnic: "35201-5678901-7", ssn: "" },
+    relations: [
+      { id: "rel-5", relationType: "Son", name: "Omar Malik", email: "omar.malik@example.com", phone: "+92 304 1122334" },
+    ],
+    identities: [{ id: "id-5", type: "CNIC", value: "35201-5678901-7" }],
   },
   {
     id: "p-1006",
@@ -102,10 +178,20 @@ export const patients = [
     notes: "No-show on last two scheduled appointments.",
     caseCount: 0,
     phones: [
-      { id: "ph-8", number: "+92 305 6789012", label: "Mobile", isDefault: true },
+      {
+        id: "ph-8",
+        country: "Pakistan",
+        callingCode: "+92",
+        number: "305 6789012",
+        usage: "Mobile",
+        effectiveFrom: "2026-04-11",
+        effectiveTo: "",
+        isPreferred: true,
+        details: "",
+      },
     ],
-    relation: { name: "", relationType: "", phone: "" },
-    identity: { cnic: "", ssn: "" },
+    relations: [],
+    identities: [],
   },
 ];
 
@@ -115,14 +201,26 @@ export const providers = [
   "Dr. Nida Farooq",
 ];
 
+export const countries = [
+  { name: "Pakistan", code: "+92" },
+  { name: "United Arab Emirates", code: "+971" },
+  { name: "United Kingdom", code: "+44" },
+  { name: "United States", code: "+1" },
+];
+
 export const phoneLabels = ["Mobile", "Home", "Work"];
 
 export const relationTypes = [
   "Spouse",
-  "Parent",
-  "Child",
-  "Sibling",
+  "Father",
+  "Mother",
+  "Son",
+  "Daughter",
+  "Brother",
+  "Sister",
   "Guardian",
   "Friend",
   "Other",
 ];
+
+export const identityTypes = ["CNIC", "SSN", "Passport", "Other"];

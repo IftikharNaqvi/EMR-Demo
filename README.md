@@ -22,10 +22,19 @@ test-automation practice project.
 
 ```
 src/
-  data/          mock patients + appointments
-  context/       AppointmentsContext — booking logic, conflict detection
-  components/    Layout, Sidebar, StatusPill (shared UI)
-  pages/         PatientsPage, AppointmentsPage
+  data/                 mock patients + appointments
+  context/               PatientsContext, AppointmentsContext — state + logic
+  components/
+    Layout.jsx            sidebar + shell
+    StatusPill.jsx         status badge
+    patient-form/          the patient registration/edit dialog, split by tab:
+      PatientFormDialog.jsx  tab shell, validation, save
+      BasicTab.jsx
+      PhonesTab.jsx           add/edit/delete + kebab menu, set-preferred
+      RelationsTab.jsx        add/edit/delete, inline icon actions
+      IdentitiesTab.jsx       add/edit/delete, inline icon actions
+      shared.jsx              Field, AddResetButtons, EmptyRow
+  pages/                 PatientsPage, AppointmentsPage
 ```
 
 ## What there is to test
@@ -35,17 +44,25 @@ in a Playwright suite, not just static UI:
 
 - **Patient search** — filters by name or MRN, including the empty-state
   message.
-- **Patient row actions** — View opens a read-only detail panel (phones,
-  relation, identity); Edit opens the same full-screen form pre-filled;
-  Create case increments a per-patient case count.
-- **Patient registration form (Add)** — full-screen, four tabs:
+- **Patient row actions** — View opens a read-only detail panel; Edit opens
+  the same dialog pre-filled; Create case increments a per-patient case
+  count (shown next to the patient's name once > 0).
+- **Patient registration dialog (Add / Edit)** — opens as a modal dialog
+  (not a page navigation), four tabs:
   - *Basic Information* — name/age/sex required; a red dot appears on any
     tab with a validation error, and Save jumps to the first invalid tab.
-  - *Telephone Numbers* — add/remove numbers, and a **"make preferred"**
-    toggle that enforces exactly one default number at a time. At least
-    one number is required.
-  - *Relation* — optional companion details.
-  - *Identity* — optional CNIC / SSN fields.
+  - *Telephone Numbers* — each entry has Country, Contact Number, Usage,
+    Effective From/To, Preferred, and Details. Add/Edit/Delete plus a
+    **Set Preferred** action live in a per-row kebab (⋮) menu that enforces
+    exactly one preferred number at a time. At least one number is
+    required to save. The menu is rendered as a fixed-position portal, not
+    absolutely positioned inside the scroll area — worth knowing before you
+    write a locator for it, since it renders at the end of `<body>`, not
+    nested under the row.
+  - *Relation* — a repeatable list (relation type, name, email, contact
+    number) with inline edit/delete icon buttons per row.
+  - *Identity* — a repeatable list of identity records (type + value, e.g.
+    CNIC / SSN / Passport) with the same inline edit/delete pattern.
 - **A newly added patient immediately appears** in the Appointments
   booking dropdown — good cross-page regression coverage.
 - **Appointment booking form** — required-field validation, and a

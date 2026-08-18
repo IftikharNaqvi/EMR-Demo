@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePatients, blankPatient } from "../context/PatientsContext";
 import StatusPill from "../components/StatusPill";
-import PatientFormScreen from "../components/PatientFormScreen";
+import PatientFormDialog from "../components/patient-form/PatientFormDialog";
 
 export default function PatientsPage() {
   const { patients, addPatient, updatePatient, createCase } = usePatients();
@@ -191,9 +191,10 @@ export default function PatientsPage() {
                 {viewing.phones.map((ph) => (
                   <li key={ph.id} className="flex items-center justify-between">
                     <span className="text-ink">
-                      {ph.number} <span className="text-xs text-muted">({ph.label})</span>
+                      {ph.callingCode} {ph.number}{" "}
+                      <span className="text-xs text-muted">({ph.usage})</span>
                     </span>
-                    {ph.isDefault && (
+                    {ph.isPreferred && (
                       <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-700">
                         Preferred
                       </span>
@@ -203,31 +204,38 @@ export default function PatientsPage() {
               </ul>
             )}
 
-            <SectionTitle>Relation</SectionTitle>
-            {viewing.relation?.name ? (
-              <p className="text-sm text-ink">
-                {viewing.relation.name} ({viewing.relation.relationType || "—"}) ·{" "}
-                {viewing.relation.phone || "no number"}
-              </p>
-            ) : (
+            <SectionTitle>Relations</SectionTitle>
+            {viewing.relations.length === 0 ? (
               <p className="text-sm text-muted">None on file.</p>
+            ) : (
+              <ul className="space-y-1 text-sm">
+                {viewing.relations.map((r) => (
+                  <li key={r.id} className="text-ink">
+                    {r.name} <span className="text-xs text-muted">({r.relationType})</span>
+                    {r.phone && <span className="text-xs text-muted"> · {r.phone}</span>}
+                  </li>
+                ))}
+              </ul>
             )}
 
             <SectionTitle>Identity</SectionTitle>
-            <dl className="space-y-2 text-sm">
-              <Row label="CNIC">
-                <span className="font-mono">{viewing.identity?.cnic || "—"}</span>
-              </Row>
-              <Row label="SSN">
-                <span className="font-mono">{viewing.identity?.ssn || "—"}</span>
-              </Row>
-            </dl>
+            {viewing.identities.length === 0 ? (
+              <p className="text-sm text-muted">None on file.</p>
+            ) : (
+              <dl className="space-y-2 text-sm">
+                {viewing.identities.map((idy) => (
+                  <Row key={idy.id} label={idy.type}>
+                    <span className="font-mono">{idy.value}</span>
+                  </Row>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       )}
 
       {formState && (
-        <PatientFormScreen
+        <PatientFormDialog
           mode={formState.mode}
           initialData={formState.data}
           onSave={handleSave}

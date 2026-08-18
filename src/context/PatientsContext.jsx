@@ -24,8 +24,8 @@ const BLANK_PATIENT = {
   notes: "",
   caseCount: 0,
   phones: [],
-  relation: { name: "", relationType: "", phone: "" },
-  identity: { cnic: "", ssn: "" },
+  relations: [],
+  identities: [],
 };
 
 export function blankPatient() {
