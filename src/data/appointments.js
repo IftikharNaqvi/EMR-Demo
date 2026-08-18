@@ -1,0 +1,38 @@
+export const initialAppointments = [
+  {
+    id: "a-2001",
+    patientId: "p-1001",
+    provider: "Dr. Faisal Hameed",
+    date: "2026-08-19",
+    time: "09:30",
+    reason: "Follow-up",
+    status: "confirmed",
+  },
+  {
+    id: "a-2002",
+    patientId: "p-1002",
+    provider: "Dr. Sana Iqbal",
+    date: "2026-08-19",
+    time: "10:00",
+    reason: "Blood pressure review",
+    status: "confirmed",
+  },
+  {
+    id: "a-2003",
+    patientId: "p-1003",
+    provider: "Dr. Faisal Hameed",
+    date: "2026-08-20",
+    time: "11:15",
+    reason: "Lab results review",
+    status: "pending",
+  },
+  {
+    id: "a-2004",
+    patientId: "p-1006",
+    provider: "Dr. Nida Farooq",
+    date: "2026-08-18",
+    time: "14:00",
+    reason: "Annual physical",
+    status: "cancelled",
+  },
+];
