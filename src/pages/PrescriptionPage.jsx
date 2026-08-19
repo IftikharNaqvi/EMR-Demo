@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { Activity, Droplet, FileText, HeartPulse, Plus, Ruler, Save, Thermometer, Weight, X } from "lucide-react";
+import { Activity, Droplet, FileText, HeartPulse, Plus, Ruler, Save, Thermometer, Trash2, Weight, X } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { usePatients } from "../context/PatientsContext";
+import MedicineDialog from "../components/MedicineDialog";
 
 const inputClass = "focus-ring w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400";
 
@@ -16,6 +17,7 @@ export default function PrescriptionPage() {
   const [findings, setFindings] = useState("");
   const [vitals, setVitals] = useState({ pulse: "", weight: "", height: "", temperature: "", rbs: "", fbs: "", systolic: "", diastolic: "" });
   const [saved, setSaved] = useState(false);
+  const [showMedicineDialog, setShowMedicineDialog] = useState(false);
 
   if (!patient) return <p className="text-muted">Patient not found.</p>;
 
@@ -53,14 +55,8 @@ export default function PrescriptionPage() {
       <main className="grid gap-5 p-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,.8fr)_minmax(280px,.55fr)] sm:p-6">
         <div className="space-y-4">
           {/* Medication Section */}
-          <PrescriptionSection title="Medication" addLabel="Add medicine" onAdd={() => setMedicines((items) => [...items, { name: "", dosage: "", frequency: "" }])}>
-            {medicines.length === 0 ? <EmptyState>No medicines added</EmptyState> : medicines.map((medicine, index) => (
-              <div key={index} className="grid gap-2 border-b border-slate-100 py-3 last:border-0 sm:grid-cols-3">
-                <input aria-label="Medicine name" value={medicine.name} onChange={(event) => setMedicines((items) => items.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} placeholder="Medicine name" className={inputClass} />
-                <input aria-label="Dosage" value={medicine.dosage} onChange={(event) => setMedicines((items) => items.map((item, i) => i === index ? { ...item, dosage: event.target.value } : item))} placeholder="Dosage" className={inputClass} />
-                <input aria-label="Frequency" value={medicine.frequency} onChange={(event) => setMedicines((items) => items.map((item, i) => i === index ? { ...item, frequency: event.target.value } : item))} placeholder="Frequency" className={inputClass} />
-              </div>
-            ))}
+          <PrescriptionSection title="Medication" addLabel="Add medicine" onAdd={() => setShowMedicineDialog(true)}>
+            {medicines.length === 0 ? <EmptyState>No medicines added</EmptyState> : <table className="w-full text-left text-sm"><thead className="border-b border-slate-200 text-xs text-muted"><tr><th className="py-2 font-medium">Medicine</th><th className="py-2 font-medium">Dosage</th><th className="py-2 font-medium">Duration</th><th className="py-2 font-medium">Qty</th><th className="py-2 font-medium">Actions</th></tr></thead><tbody>{medicines.map((medicine) => <tr key={medicine.id} className="border-b border-slate-100 last:border-0"><td className="py-3 font-medium text-ink">{medicine.name}</td><td className="py-3">{medicine.dosage}</td><td className="py-3">{medicine.duration} days</td><td className="py-3">{medicine.quantity}</td><td className="py-3"><button onClick={() => setMedicines((items) => items.filter((item) => item.id !== medicine.id))} aria-label={"Delete " + medicine.name} className="focus-ring rounded p-1 text-status-urgent hover:bg-rose-50"><Trash2 size={15} /></button></td></tr>)}</tbody></table>}
           </PrescriptionSection>
 
           {/* Diagnosis Section */}
@@ -95,6 +91,7 @@ export default function PrescriptionPage() {
         </section>
       </main>
       {saved && <div role="status" className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-md bg-ink px-4 py-2 text-sm text-white shadow-lg">Prescription saved.</div>}
+      {showMedicineDialog && <MedicineDialog onClose={() => setShowMedicineDialog(false)} medicines={medicines} onAdd={(medicine) => setMedicines((items) => [...items, medicine])} onRemove={(id) => setMedicines((items) => items.filter((medicine) => medicine.id !== id))} />}
     </div>
   );
 }
