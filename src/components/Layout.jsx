@@ -1,4 +1,6 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import PrescriptionPatientDialog from "./PrescriptionPatientDialog";
 
 const NAV_ITEMS = [
   { to: "/", label: "Patients", end: true },
@@ -6,9 +8,19 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout() {
+  const [showPrescriptionDialog, setShowPrescriptionDialog] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isPrescriptionScreen = location.pathname.startsWith("/prescriptions/");
+
+  function selectPatient(patient) {
+    setShowPrescriptionDialog(false);
+    navigate("/prescriptions/new/" + patient.id);
+  }
+
   return (
     <div className="flex min-h-screen bg-paper">
-      <aside className="hidden w-60 flex-shrink-0 border-r border-border bg-surface sm:flex sm:flex-col">
+      {!isPrescriptionScreen && <aside className="hidden w-60 flex-shrink-0 border-r border-border bg-surface sm:flex sm:flex-col">
         <div className="flex items-center gap-2 px-6 py-6">
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-teal-500 font-display text-sm font-semibold text-white">
             M
@@ -41,6 +53,13 @@ export default function Layout() {
               {item.label}
             </NavLink>
           ))}
+          <button
+            data-testid="nav-prescription"
+            onClick={() => setShowPrescriptionDialog(true)}
+            className="focus-ring rounded-md border-l-2 border-transparent px-3 py-2 text-left text-sm font-medium text-muted transition-colors hover:bg-teal-50/60 hover:text-ink"
+          >
+            Prescription
+          </button>
         </nav>
 
         <div className="mt-auto px-6 py-6">
@@ -50,10 +69,10 @@ export default function Layout() {
             Portfolio build — not for clinical use.
           </p>
         </div>
-      </aside>
+      </aside>}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-4 sm:px-8">
+        {!isPrescriptionScreen && <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-4 sm:px-8">
           <div className="flex items-center gap-2 sm:hidden">
             <div className="flex h-7 w-7 items-center justify-center rounded-md bg-teal-500 font-display text-xs font-semibold text-white">
               M
@@ -68,12 +87,19 @@ export default function Layout() {
               FH
             </div>
           </div>
-        </header>
+        </header>}
 
-        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <main className={isPrescriptionScreen ? "flex-1" : "flex-1 px-4 py-6 sm:px-8 sm:py-8"}>
           <Outlet />
         </main>
       </div>
+
+      {showPrescriptionDialog && (
+        <PrescriptionPatientDialog
+          onClose={() => setShowPrescriptionDialog(false)}
+          onSelect={selectPatient}
+        />
+      )}
     </div>
   );
 }
