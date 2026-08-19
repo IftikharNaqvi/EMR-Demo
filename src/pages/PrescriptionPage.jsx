@@ -3,6 +3,7 @@ import { Activity, Droplet, FileText, HeartPulse, Plus, Ruler, Save, Thermometer
 import { useNavigate, useParams } from "react-router-dom";
 import { usePatients } from "../context/PatientsContext";
 import MedicineDialog from "../components/MedicineDialog";
+import DiagnosisDialog from "../components/DiagnosisDialog";
 
 const inputClass = "focus-ring w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400";
 
@@ -18,6 +19,7 @@ export default function PrescriptionPage() {
   const [vitals, setVitals] = useState({ pulse: "", weight: "", height: "", temperature: "", rbs: "", fbs: "", systolic: "", diastolic: "" });
   const [saved, setSaved] = useState(false);
   const [showMedicineDialog, setShowMedicineDialog] = useState(false);
+  const [showDiagnosisDialog, setShowDiagnosisDialog] = useState(false);
 
   if (!patient) return <p className="text-muted">Patient not found.</p>;
 
@@ -60,10 +62,8 @@ export default function PrescriptionPage() {
           </PrescriptionSection>
 
           {/* Diagnosis Section */}
-          <PrescriptionSection title="Diagnosis" addLabel="Add diagnosis" onAdd={() => setDiagnoses((items) => [...items, { name: "" }])}>
-            {diagnoses.length === 0 ? <EmptyState>No diagnoses added</EmptyState> : diagnoses.map((diagnosis, index) => (
-              <div key={index} className="border-b border-slate-100 py-3 last:border-0"><input aria-label="Diagnosis" value={diagnosis.name} onChange={(event) => setDiagnoses((items) => items.map((item, i) => i === index ? { name: event.target.value } : item))} placeholder="Enter diagnosis" className={inputClass} /></div>
-            ))}
+          <PrescriptionSection title="Diagnosis" addLabel="Add diagnosis" onAdd={() => setShowDiagnosisDialog(true)}>
+            {diagnoses.length === 0 ? <EmptyState>No diagnoses added</EmptyState> : <table className="w-full text-left text-sm"><thead className="border-b border-slate-200 text-xs text-muted"><tr><th className="py-2 font-medium">Diagnosis</th><th className="py-2 font-medium">Code</th><th className="py-2 font-medium">Comments</th><th className="py-2 font-medium">Actions</th></tr></thead><tbody>{diagnoses.map((diagnosis) => <tr key={diagnosis.id} className="border-b border-slate-100 last:border-0"><td className="py-3 font-medium text-ink">{diagnosis.name}</td><td className="py-3 font-mono">{diagnosis.code}</td><td className="py-3">{diagnosis.comment || "—"}</td><td className="py-3"><button onClick={() => setDiagnoses((items) => items.filter((item) => item.id !== diagnosis.id))} aria-label={"Delete " + diagnosis.name} className="focus-ring rounded p-1 text-status-urgent hover:bg-rose-50"><Trash2 size={15} /></button></td></tr>)}</tbody></table>}
           </PrescriptionSection>
         </div>
 
@@ -92,6 +92,7 @@ export default function PrescriptionPage() {
       </main>
       {saved && <div role="status" className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-md bg-ink px-4 py-2 text-sm text-white shadow-lg">Prescription saved.</div>}
       {showMedicineDialog && <MedicineDialog onClose={() => setShowMedicineDialog(false)} medicines={medicines} onAdd={(medicine) => setMedicines((items) => [...items, medicine])} onRemove={(id) => setMedicines((items) => items.filter((medicine) => medicine.id !== id))} />}
+      {showDiagnosisDialog && <DiagnosisDialog onClose={() => setShowDiagnosisDialog(false)} diagnoses={diagnoses} onAdd={(diagnosis) => setDiagnoses((items) => [...items, diagnosis])} onRemove={(id) => setDiagnoses((items) => items.filter((diagnosis) => diagnosis.id !== id))} />}
     </div>
   );
 }
