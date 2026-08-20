@@ -95,34 +95,66 @@ export default function CaseDialog({ patient, onClose, onSave, onEditPatient }) 
 
         <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <div className="overflow-y-auto px-5 py-5 sm:px-6">
-            <label className={labelClass} htmlFor="chief-complaint">Chief Complaint <span className="text-status-urgent">*</span></label>
-            <textarea id="chief-complaint" data-testid="case-chief-complaint" value={form.chiefComplaint} onChange={(e) => { update("chiefComplaint", e.target.value); setError(""); }} placeholder="Enter patient's chief complaint..." rows={3} className={`${inputClass} resize-y`} />
-            {error && <p role="alert" className="mt-1 text-xs text-status-urgent">{error}</p>}
-
-            <div className="mt-5">
-              <label className={labelClass} htmlFor="case-doctor">Assign to Doctor</label>
-              <select id="case-doctor" data-testid="case-doctor" value={form.doctor} onChange={(e) => update("doctor", e.target.value)} className={inputClass}>
-                <option value="">Select a doctor</option>
-                {providers.map((provider) => <option key={provider} value={provider}>{provider}</option>)}
-              </select>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <Field label="Body Temperature (°F)" value={form.temperature} onChange={(value) => update("temperature", value)} />
-              <Field label="Pulse (bpm)" value={form.pulse} onChange={(value) => update("pulse", value)} />
-              <Field label="Weight (kg)" value={form.weight} onChange={(value) => update("weight", value)} />
-              <Field label="Height (in)" value={form.height} onChange={(value) => update("height", value)} />
-              <div>
-                <label className={labelClass}>BMI</label>
-                <output className="flex h-[42px] items-center rounded-md border border-slate-300 bg-paper px-3 text-sm font-medium text-slate-400">{bmi}</output>
+            <section aria-labelledby="case-details-heading">
+              <div className="mb-3">
+                <h2 id="case-details-heading" className="font-display text-base font-semibold text-ink">Clinical Details</h2>
+                <p className="text-xs text-muted">Capture the reason for visit and responsible clinician.</p>
               </div>
-            </div>
+              <label className={labelClass} htmlFor="chief-complaint">Chief Complaint <span className="text-status-urgent">*</span></label>
+              <textarea id="chief-complaint" data-testid="case-chief-complaint" value={form.chiefComplaint} onChange={(e) => { update("chiefComplaint", e.target.value); setError(""); }} placeholder="Enter patient's chief complaint..." rows={3} className={`${inputClass} resize-y`} />
+              {error && <p role="alert" className="mt-1 text-xs text-status-urgent">{error}</p>}
+
+              <div className="mt-5">
+                <label className={labelClass} htmlFor="case-doctor">Assign to Doctor</label>
+                <select id="case-doctor" data-testid="case-doctor" value={form.doctor} onChange={(e) => update("doctor", e.target.value)} className={inputClass}>
+                  <option value="">Select a doctor</option>
+                  {providers.map((provider) => <option key={provider} value={provider}>{provider}</option>)}
+                </select>
+              </div>
+            </section>
+
+            <section aria-labelledby="measurements-heading" className="mt-6 border-t border-slate-200 pt-5">
+              <div className="mb-3">
+                <h2 id="measurements-heading" className="font-display text-base font-semibold text-ink">Vitals &amp; Measurements</h2>
+                <p className="text-xs text-muted">Record current observations and body measurements.</p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <section className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-700">Core Vitals</h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field label="Body Temperature (°F)" value={form.temperature} onChange={(value) => update("temperature", value)} />
+                    <Field label="Pulse (bpm)" value={form.pulse} onChange={(value) => update("pulse", value)} />
+                  </div>
+                </section>
+                <section className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-700">Body Measurements</h3>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <Field label="Weight (kg)" value={form.weight} onChange={(value) => update("weight", value)} />
+                    <Field label="Height (in)" value={form.height} onChange={(value) => update("height", value)} />
+                    <div>
+                      <label className={labelClass}>BMI</label>
+                      <output className="flex h-[42px] items-center rounded-md border border-slate-300 bg-paper px-3 text-sm font-medium text-slate-400">{bmi}</output>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </section>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <section className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-700">Blood Glucose</h3>
+                <div className="space-y-3">
               <Field label="Random Blood Sugar (mg/dL)" value={form.randomBloodSugar} placeholder="e.g., 120" onChange={(value) => update("randomBloodSugar", value)} />
               <Field label="Fasting Blood Sugar (mg/dL)" value={form.fastingBloodSugar} placeholder="e.g., 95" onChange={(value) => update("fastingBloodSugar", value)} />
+                </div>
+              </section>
+              <section className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-700">Blood Pressure</h3>
+                <div className="space-y-3">
               <Field label="BP Systolic (mmHg)" value={form.systolic} placeholder="e.g., 120" onChange={(value) => update("systolic", value)} />
               <Field label="BP Diastolic (mmHg)" value={form.diastolic} placeholder="e.g., 80" onChange={(value) => update("diastolic", value)} />
+                </div>
+              </section>
             </div>
           </div>
 
