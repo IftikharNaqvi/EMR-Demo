@@ -56,17 +56,17 @@ export default function CaseDialog({ patient, onClose, onSave, onEditPatient }) 
         className="flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-surface shadow-2xl"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+        <header className="flex items-center justify-between bg-ink px-5 py-4 text-white sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-teal-100 text-teal-600">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-white/10 text-teal-300">
               <Activity size={19} strokeWidth={2.25} />
             </div>
             <div>
-              <h1 id="case-dialog-title" className="font-display text-lg font-semibold text-ink">New Patient Case</h1>
-              <p className="text-xs text-muted">Pre-visit data capture</p>
+              <h1 id="case-dialog-title" className="font-display text-lg font-semibold text-white">New Patient Case</h1>
+              <p className="text-xs text-teal-300">Pre-visit data capture</p>
             </div>
           </div>
-          <button data-testid="case-dialog-close" onClick={onClose} aria-label="Close" className="focus-ring rounded-md p-1 text-slate-400 hover:bg-paper hover:text-ink">
+          <button data-testid="case-dialog-close" onClick={onClose} aria-label="Close" className="focus-ring rounded-md p-1 text-slate-300 hover:bg-white/10 hover:text-white">
             <X size={20} />
           </button>
         </header>

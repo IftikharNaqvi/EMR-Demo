@@ -38,7 +38,7 @@ export default function PrescriptionPage() {
       <header className="flex flex-wrap items-center justify-between gap-3 bg-ink px-5 py-4 text-white sm:px-8">
         <div><p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-300">Clinical workspace</p><h1 className="font-display text-2xl font-semibold">New prescription</h1></div>
         <div className="flex items-center gap-2">
-          <button onClick={() => navigate("/")} className="focus-ring flex items-center gap-2 rounded-md border border-white/40 px-4 py-2 text-sm font-medium text-white hover:bg-white/10"><Plus size={17} /> New Prescription</button>
+          {/* <button onClick={() => navigate("/")} className="focus-ring flex items-center gap-2 rounded-md border border-white/40 px-4 py-2 text-sm font-medium text-white hover:bg-white/10"><Plus size={17} /> New Prescription</button> */}
           <button data-testid="save-prescription" onClick={savePrescription} className="focus-ring flex items-center gap-2 rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"><Save size={17} /> Save</button>
           <button onClick={() => navigate("/")} aria-label="Close prescription" className="focus-ring rounded-md p-2 text-slate-300 hover:bg-white/10 hover:text-white"><X size={20} /></button>
         </div>
