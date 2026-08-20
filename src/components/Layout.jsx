@@ -3,6 +3,7 @@ import { useState } from "react";
 import PrescriptionPatientDialog from "./PrescriptionPatientDialog";
 
 const NAV_ITEMS = [
+  { to: "/dashboard", label: "Dashboard" },
   { to: "/", label: "Patients", end: true },
   { to: "/appointments", label: "Appointments" },
 ];
