@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { LogOut } from "lucide-react";
 import PrescriptionPatientDialog from "./PrescriptionPatientDialog";
 
 const NAV_ITEMS = [
@@ -8,7 +9,7 @@ const NAV_ITEMS = [
   { to: "/appointments", label: "Appointments" },
 ];
 
-export default function Layout() {
+export default function Layout({ onLogout }) {
   const [showPrescriptionDialog, setShowPrescriptionDialog] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -87,6 +88,15 @@ export default function Layout() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 font-mono text-xs font-medium text-teal-700">
               FH
             </div>
+            <button
+              aria-label="Log out"
+              className="focus-ring inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-teal-50 hover:text-teal-700"
+              onClick={onLogout}
+              type="button"
+            >
+              <LogOut aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
           </div>
         </header>}
 

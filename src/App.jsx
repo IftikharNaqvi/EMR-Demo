@@ -21,6 +21,11 @@ export default function App() {
     setIsAuthenticated(true);
   }
 
+  function handleLogout() {
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    setIsAuthenticated(false);
+  }
+
   if (!isAuthenticated) {
     return <LoginPage onLogin={handleLogin} />;
   }
@@ -29,7 +34,7 @@ export default function App() {
     <PatientsProvider>
       <AppointmentsProvider>
         <Routes>
-          <Route element={<Layout />}>
+          <Route element={<Layout onLogout={handleLogout} />}>
             <Route path="/" element={<PatientsPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/appointments" element={<AppointmentsPage />} />
