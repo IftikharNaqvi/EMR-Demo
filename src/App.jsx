@@ -6,8 +6,25 @@ import AppointmentsPage from "./pages/AppointmentsPage";
 import PrescriptionPage from "./pages/PrescriptionPage";
 import { AppointmentsProvider } from "./context/AppointmentsContext";
 import { PatientsProvider } from "./context/PatientsContext";
+import { useState } from "react";
+import LoginPage from "./pages/LoginPage";
+
+const AUTH_STORAGE_KEY = "meridian-demo-authenticated";
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => sessionStorage.getItem(AUTH_STORAGE_KEY) === "true"
+  );
+
+  function handleLogin() {
+    sessionStorage.setItem(AUTH_STORAGE_KEY, "true");
+    setIsAuthenticated(true);
+  }
+
+  if (!isAuthenticated) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
   return (
     <PatientsProvider>
       <AppointmentsProvider>
