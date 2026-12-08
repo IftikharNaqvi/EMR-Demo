@@ -5,7 +5,7 @@ import PrescriptionPatientDialog from "./PrescriptionPatientDialog";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard" },
-  { to: "/", label: "Patients", end: true },
+  { to: "/patients", label: "Patients" },
   { to: "/appointments", label: "Appointments" },
 ];
 

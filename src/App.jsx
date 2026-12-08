@@ -35,8 +35,9 @@ export default function App() {
       <AppointmentsProvider>
         <Routes>
           <Route element={<Layout onLogout={handleLogout} />}>
-            <Route path="/" element={<PatientsPage />} />
+            <Route path="/" element={<DashboardPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/patients" element={<PatientsPage />} />
             <Route path="/appointments" element={<AppointmentsPage />} />
             <Route path="/prescriptions/new/:patientId" element={<PrescriptionPage />} />
           </Route>

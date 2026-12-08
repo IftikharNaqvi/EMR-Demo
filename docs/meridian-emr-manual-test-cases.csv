@@ -1,0 +1,231 @@
+﻿ID,Feature,Title,Preconditions,Test data,Steps,Actual Result,Expected Result,Priority,Type,Automated
+L1,Login,Verify login with valid admin credentials,"Application is accessible
+User is logged out","Username: admin
+Password: meridian123","1. Open the Meridian EMR login page in browser
+2. Enter 'admin' in the Username field
+3. Enter 'meridian123' in the Password field
+4. Click the 'Sign in' button",,User should be authenticated and redirected to the Care Overview Dashboard page.,High,Positive,Yes
+L2,Login,Verify login using Enter key submission with valid credentials,"Application is accessible
+User is on the login page","Username: admin
+Password: meridian123","1. Open the login page
+2. Enter valid username and password
+3. Press the 'Enter' key on the keyboard while focus is in the Password field",,Form submits via keyboard shortcut and logs the user into the Dashboard.,Medium,Positive,Yes
+L3,Login,Verify password field masks entered characters,"Application is accessible
+User is on the login page",Password: meridian123,"1. Open the login page
+2. Click on the Password input field
+3. Type 'meridian123'",,Entered characters are masked with dots/bullets and not visible in plain text.,Medium,Positive,Yes
+L4,Login,Verify user logout functionality terminates session,User is logged into the Meridian EMR application,N/A,"1. Click the 'Logout' button in the top-right header
+2. Observe redirection
+3. Click the browser Back button",,"User is logged out, redirected to the Sign-in screen, and cannot access protected pages via browser Back button.",High,Positive,Yes
+L5,Login,Verify login fails with valid username and invalid password,"Application is accessible
+Valid user exists","Username: admin
+Password: wrongpass123","1. Open the login page
+2. Enter 'admin' in Username
+3. Enter 'wrongpass123' in Password
+4. Click 'Sign in'",,"Login is denied and an error message (e.g., 'Invalid username or password') is displayed without navigating to Dashboard.",High,Negative,Yes
+L6,Login,Verify login fails with unregistered username and valid password,Application is accessible,"Username: unknown_user
+Password: meridian123","1. Open the login page
+2. Enter 'unknown_user' in Username
+3. Enter 'meridian123' in Password
+4. Click 'Sign in'",,Login is rejected and a generic authentication error message is displayed.,High,Negative,Yes
+L7,Login,Verify validation when submitting empty Username and Password fields,"Application is accessible
+User is on the login page","Username: (blank)
+Password: (blank)","1. Open the login page
+2. Clear any pre-filled values in Username and Password
+3. Click 'Sign in'",,Form submission is blocked and required field validation messages are shown for Username and Password.,High,Negative,Yes
+L8,Login,Verify login rejects SQL injection payload in Username field,Application is accessible,"Username: ' OR '1'='1
+Password: ' OR '1'='1","1. Open the login page
+2. Enter `' OR '1'='1` in both Username and Password fields
+3. Click 'Sign in'",,Authentication fails safely with an invalid credentials message; no unauthorized access or database error occurs.,High,Negative,No
+D1,Dashboard,Verify Dashboard KPI summary cards display accurate counts,"User is logged in
+System has 6 patients, 3 open cases, 3 scheduled visits, 1 needs review","Patient records: 6
+Open cases: 3
+Scheduled visits: 3
+Needs review: 1","1. Navigate to the 'Dashboard' tab from the left sidebar
+2. Inspect the four top KPI cards ('Patient records', 'Open cases', 'Scheduled visits', 'Needs review')",,"All four KPI cards accurately reflect the real-time database counts (6, 3, 3, and 1 respectively).",High,Positive,Yes
+D2,Dashboard,Verify Upcoming Schedule section lists appointments in chronological order,"User is logged in
+Multiple upcoming appointments exist","Appointments for Amina Raza (09:30 Aug 19), Bilal Sheikh (10:00 Aug 19), Zoya Khan (11:15 Aug 20)","1. Navigate to Dashboard
+2. Review the 'Upcoming schedule' panel
+3. Verify time, date, patient name, visit reason, doctor, and status badge",,"Upcoming appointments are listed chronologically with accurate status badges (e.g., Confirmed, Pending).",Medium,Positive,Yes
+D3,Dashboard,Verify Care Queue displays priority and active-case patients,"User is logged in
+Patients exist with 'Needs review' status or active cases","Bilal Sheikh (MRN-004822, Needs review)
+Sara Malik (MRN-004825, 2 active cases)","1. Navigate to Dashboard
+2. Inspect the 'Care queue' widget on the right side",,"Patients requiring priority attention or having active cases are displayed with their MRN, active case count, and status badge.",Medium,Positive,Yes
+D4,Dashboard,Verify quick navigation buttons on Dashboard redirect to respective modules,User is logged in and on Dashboard,"Buttons: 'Manage appointments', 'View all ->', 'Open patient records'","1. Click 'Manage appointments' button -> verify navigation to Appointments
+2. Return to Dashboard and click 'View all ->' on Upcoming schedule -> verify navigation to Appointments
+3. Return to Dashboard and click 'Open patient records' -> verify navigation to Patients",,Each CTA button/link navigates smoothly to its corresponding module without errors.,Medium,Positive,Yes
+D5,Dashboard,Verify Dashboard KPIs dynamically update after adding a new patient and appointment,User is logged in,"New Patient: Tariq Mehmood
+New Appointment: Confirmed","1. Note initial 'Patient records' and 'Scheduled visits' counts on Dashboard
+2. Register a new patient and book a confirmed appointment
+3. Navigate back to Dashboard",,'Patient records' and 'Scheduled visits' counts increment by 1 immediately.,High,Positive,Yes
+D6,Dashboard,Verify Dashboard behavior when no appointments or active cases exist (Empty State),"User is logged in
+Database has 0 scheduled visits and 0 open cases",0 records in schedule and care queue,"1. Log into a clean/empty environment
+2. View Dashboard KPI cards, Upcoming schedule, and Care queue",,KPI cards display '0' gracefully and widgets show user-friendly empty-state placeholders without crashing or layout breakage.,Medium,Negative,No
+D7,Dashboard,Verify cancelled appointments are excluded from Scheduled Visits count and Upcoming Schedule,"User is logged in
+An appointment is marked as 'Cancelled' (e.g., Usman Qureshi)",Patient: Usman Qureshi (Status: Cancelled),"1. Cancel an existing scheduled appointment
+2. Navigate to Dashboard
+3. Check 'Scheduled visits' count and 'Upcoming schedule' list",,Cancelled appointment is not counted in 'Scheduled visits' and does not appear in the 'Upcoming schedule' widget.,Medium,Negative,Yes
+P1,Patient (Create),Verify registering a new patient with mandatory Basic Information fields,User is logged in and on the Patients page,"Full name: Zainab Bibi
+Age: 29
+Sex: Female
+Assigned provider: Unassigned
+Status: Pending","1. Click '+ Add' button on the Patients page
+2. Enter 'Zainab Bibi' in Full name
+3. Enter '29' in Age
+4. Select 'Female' in Sex dropdown
+5. Click 'Save patient'",,"Patient is saved, auto-assigned a unique sequential MRN (e.g., MRN-004827), and appears in the Patients table.",High,Positive,Yes
+P2,Patient (Create),"Verify registering a patient with all optional tabs populated (Phone, Relation, Identity, Notes)",User is logged in and 'Register new patient' modal is open,"Full name: Kamran Akmal, Age: 41, Sex: Male, Provider: Dr. Faisal Hameed, Status: Stable
+Phone: +92 300 9876543
+CNIC: 42101-9876543-1
+Notes: Allergic to penicillin","1. Fill all fields in 'Basic Information'
+2. Switch to 'Telephone Numbers' tab and enter valid phone number
+3. Switch to 'Relation' and 'Identity' tabs and enter CNIC
+4. Click 'Save patient'",,All multi-tab details are persisted accurately and visible when viewing/editing the patient profile.,High,Positive,Yes
+P3,Patient (Edit),"Verify editing an existing patient's status, provider, and clinical notes","User is logged in
+Patient 'Zoya Khan (MRN-004823)' exists with status 'Pending'","Status: Stable
+Assigned provider: Dr. Sana Iqbal
+Notes: Updated follow-up notes","1. Locate 'Zoya Khan' in the Patients list
+2. Click 'Edit' in the Actions column
+3. Change Status from 'Pending' to 'Stable' and update Assigned provider
+4. Click 'Save patient'",,Patient record updates immediately in the table with the green 'Stable' badge and new provider name; MRN remains unchanged.,High,Positive,Yes
+P4,Patient (Search),Verify searching patients by full or partial Patient Name (case-insensitive),User is logged in and on Patients page with 6 records,Search query: 'amina' and 'Bilal',"1. Click the 'Search by name or MRN...' input box
+2. Type 'amina'
+3. Observe filtered table and record counter",,Table dynamically filters to show only 'Amina Raza (MRN-004821)' and counter updates to '6 records · 1 shown'.,High,Positive,Yes
+P5,Patient (Search),Verify searching patients by exact or partial MRN,User is logged in and on Patients page,Search query: 'MRN-004825' and '4825',"1. Enter 'MRN-004825' in the search bar
+2. Clear search and enter '4825'",,Both queries return 'Sara Malik (MRN-004825)' accurately.,High,Positive,Yes
+P6,Patient (Create),"Verify patient creation fails when required fields (Full name, Age, Sex) are left blank",User has opened 'Register new patient' modal,"Full name: (blank)
+Age: (blank)
+Sex: Select...","1. Click '+ Add' on Patients page
+2. Leave Full name, Age, and Sex empty
+3. Click 'Save patient'",,"Form does not submit; clear validation errors highlight mandatory fields (Full name *, Age *, Sex *).",High,Negative,Yes
+P7,Patient (Create),"Verify Age field rejects negative numbers, zero, alphabets, or unrealistic values (>150)",User has opened 'Register new patient' modal,"Full name: Test User
+Sex: Male
+Age: -5, 0, abc, 250","1. Enter valid Full name and Sex
+2. Enter '-5' in Age and click 'Save patient'
+3. Repeat with 'abc' and '250'",,"System rejects non-numeric, negative, or out-of-range ages and displays an appropriate validation error.",Medium,Negative,Yes
+P8,Patient (Create),Verify Telephone Number and Identity (CNIC) fields reject invalid formats,User has opened 'Register new patient' modal,"Phone: 12345 (too short / letters)
+CNIC: 42101-123 (incomplete format)","1. Fill valid Basic Information
+2. Go to 'Telephone Numbers' tab and enter '12345'
+3. Go to 'Identity' tab and enter '42101-123'
+4. Click 'Save patient'",,System displays format validation errors for invalid phone number and CNIC structure before saving.,Medium,Negative,No
+P9,Patient (Edit),Verify cancelling patient edit discards unsaved changes,User has clicked 'Edit' on 'Hamza Tariq (MRN-004824)',Modified Name: Hamza Modified,"1. Open Edit modal for 'Hamza Tariq'
+2. Change Full name to 'Hamza Modified'
+3. Click 'Cancel' or the 'X' close icon",,Modal closes without saving; patient name remains 'Hamza Tariq' in the list.,Medium,Negative,Yes
+P10,Patient (Search),Verify search behavior with non-existent patient name/MRN and special characters,User is logged in and on Patients page,Search query: 'NonExistent999' and '@#$%^&*',"1. Type 'NonExistent999' in the search field
+2. Observe table output
+3. Replace with '@#$%^&*'",,Counter shows '6 records · 0 shown' with a clean 'No matching patients found' message and no console/UI errors.,Low,Negative,Yes
+C1,Case (Create),Verify creating a new patient case with mandatory Chief Complaint and assigned doctor,"User is logged in
+Patient 'Amina Raza (MRN-004821)' exists","Chief Complaint: Persistent dry cough and mild fever for 3 days
+Assign to Doctor: Dr. Faisal Hameed","1. Click 'Create case' in Amina Raza's row on Patients page
+2. Enter Chief Complaint
+3. Verify 'Dr. Faisal Hameed' is selected in Assign to Doctor
+4. Click 'Save Case'",,"New case is created for Amina Raza, patient's case count increments, and Dashboard 'Open cases' count increments by 1.",High,Positive,Yes
+C2,Case (Create),Verify automatic BMI calculation when valid Weight (kg) and Height (in) are entered,New Patient Case modal is open for Amina Raza,"Weight (kg): 70.5
+Height (in): 68","1. Scroll to 'Vitals & Measurements' -> 'BODY MEASUREMENTS'
+2. Enter '70.5' in Weight (kg)
+3. Enter '68' in Height (in)
+4. Observe the read-only BMI field",,BMI automatically calculates and displays '23.6' (using formula: 70.5 / (68 * 0.0254)^2 = 23.6).,High,Positive,Yes
+C3,Case (Create),"Verify creating a comprehensive case with all Core Vitals, Blood Glucose, and Blood Pressure fields",New Patient Case modal is open,"Chief Complaint: Routine diabetic & hypertension checkup
+Temp: 98.6, Pulse: 72, Weight: 70.5, Height: 68
+RBS: 120, FBS: 95, BP Sys: 120, BP Dia: 80","1. Enter Chief Complaint and select Doctor
+2. Fill all fields under Core Vitals, Body Measurements, Blood Glucose, and Blood Pressure
+3. Click 'Save Case'",,Case saves successfully with all recorded vitals stored and viewable under patient clinical activity.,High,Positive,Yes
+C4,Case (Create),Verify 'Edit' patient shortcut button inside New Patient Case modal header,New Patient Case modal is open for Amina Raza,Patient: Amina Raza (MRN-004821),"1. Open 'New Patient Case' modal
+2. Click the 'Edit' button next to patient header details",,Opens patient edit view/modal so clinician can update demographics without losing context.,Low,Positive,No
+C5,Case (Form Validation),Verify Case creation fails when mandatory Chief Complaint is empty or whitespace-only,New Patient Case modal is open,"Chief Complaint: '' (blank) and '     ' (spaces only)
+Vitals: Temp 98.6, Pulse 72","1. Open 'New Patient Case' modal
+2. Leave Chief Complaint empty (or enter only spaces)
+3. Enter valid vitals
+4. Click 'Save Case'",,Submission is blocked and a required field validation error is displayed on Chief Complaint *.,High,Negative,Yes
+C6,Case (Form Validation),"Verify Vitals fields reject negative values, zero, and non-numeric text",New Patient Case modal is open,"Body Temp: -10
+Pulse: 0
+Weight: -50
+Height: abc","1. Enter valid Chief Complaint
+2. Enter negative/zero/text values in Body Temperature, Pulse, Weight, and Height
+3. Click 'Save Case'",,Fields either prevent invalid characters or show validation errors preventing unrealistic/negative clinical measurements.,High,Negative,Yes
+C7,Case (Form Validation),"Verify physiological range validation for Temperature, Pulse, Blood Glucose, and Blood Pressure",New Patient Case modal is open,"Body Temp: 150 (°F)
+Pulse: 400 (bpm)
+BP Sys: 500, BP Dia: 300","1. Enter valid Chief Complaint
+2. Enter out-of-range physiological values (Temp: 150, Pulse: 400, BP: 500/300)
+3. Click 'Save Case'",,System flags out-of-range vital signs with validation warnings/errors and prevents saving erroneous clinical data.,Medium,Negative,No
+C8,Case (Form Validation),Verify BMI field cannot be manually edited and handles missing Height/Weight safely,New Patient Case modal is open,"Weight: 70.5
+Height: (blank)","1. Attempt to click and type directly into the BMI input field
+2. Enter Weight '70.5' while leaving Height empty",,BMI field is read-only/disabled for direct input and does not display 'NaN' or 'Infinity' when Height is blank.,Medium,Negative,Yes
+PR1,Prescription,Verify searching and selecting a patient from 'Select Patient for Prescription' modal,User is logged in,Search query: 'Bilal' or 'MRN-004822',"1. Click 'Prescription' in the left navigation sidebar
+2. Type 'Bilal' in 'Search by patient name or MRN'
+3. Click 'New Prescription' button on Bilal Sheikh's row",,Patient list narrows to Bilal Sheikh and clicking 'New Prescription' opens the Clinical Workspace for Bilal Sheikh (MRN-004822).,High,Positive,Yes
+PR2,Prescription,Verify adding medication items to the Treatment Plan,Clinical Workspace 'New prescription' is open for Amina Raza,"Medicine: Paracetamol 500mg, Dosage: 1 tablet, Frequency: TID (3x daily), Duration: 5 days","1. Click '+ Add medicine' in the Medication section
+2. Fill in medicine name, dosage, frequency, and duration
+3. Confirm addition",,"'No medicines added' placeholder is replaced with the added medication entry, and multiple medicines can be added.",High,Positive,Yes
+PR3,Prescription,Verify adding diagnosis entries to the Treatment Plan,Clinical Workspace 'New prescription' is open for Amina Raza,Diagnosis: Acute Upper Respiratory Tract Infection (J06.9),"1. Click '+ Add diagnosis' in the Diagnosis section
+2. Enter/select diagnosis details
+3. Confirm addition",,'No diagnoses added' placeholder updates to list the added diagnosis item.,High,Positive,Yes
+PR4,Prescription,"Verify saving a complete prescription with Vitals, Chief Complaint, Findings, Medication, and Diagnosis",Clinical Workspace 'New prescription' is open for Amina Raza,"Pulse: 78, Weight: 62, Height: 64, Temp: 99.1, BP: 118/76
+Chief Complaint: Sore throat and body ache
+Findings: Pharyngeal erythema
+Medicine: Amoxicillin 500mg
+Diagnosis: Acute Pharyngitis","1. Enter Vitals & Context (verify BMI auto-calculates)
+2. Enter Chief Complaint * and Findings
+3. Add at least one Medicine and one Diagnosis
+4. Click 'Save' in the top-right header",,Prescription saves successfully with confirmation toast and associates with Amina Raza's clinical record.,High,Positive,Yes
+PR5,Prescription,Verify saving prescription fails when mandatory Chief Complaint * is left blank,Clinical Workspace 'New prescription' is open,"Chief Complaint: (blank)
+Medicine: Ibuprofen 400mg","1. Add a medicine to the prescription
+2. Leave 'Chief Complaint *' empty
+3. Click 'Save' in the top-right header",,Save is blocked and a validation message prompts the clinician to enter the required Chief Complaint.,High,Negative,Yes
+PR6,Prescription,Verify saving a prescription with no medications or diagnosis added,Clinical Workspace 'New prescription' is open,"Chief Complaint: Mild headache
+Medication: None
+Diagnosis: None","1. Enter only Chief Complaint 'Mild headache'
+2. Leave Medication ('No medicines added') and Diagnosis ('No diagnoses added') empty
+3. Click 'Save'",,System enforces business rule validation requiring at least one medication/diagnosis or displays a warning prompt before saving.,Medium,Negative,No
+PR7,Prescription,Verify Vitals & Context inputs in Prescription workspace reject invalid/negative numbers,Clinical Workspace 'New prescription' is open,"Pulse: -80, Weight: 0, Temp: 999, RBS: -20","1. Enter negative or unrealistic values in Pulse, Weight, Temp, and RBS
+2. Enter valid Chief Complaint
+3. Click 'Save'",,Validation errors prevent saving invalid clinical measurements and BMI does not render 'NaN' or negative values.,Medium,Negative,Yes
+PR8,Prescription,Verify closing Clinical Workspace via 'X' button discards unsaved prescription,Clinical Workspace 'New prescription' has unsaved entries,Chief Complaint: Unsaved test complaint,"1. Enter text into Chief Complaint and Findings
+2. Click the 'X' close button next to 'Save' in the top-right corner",,Workspace closes (or prompts unsaved changes warning) without creating an incomplete prescription record.,Low,Negative,No
+A1,Appointment,"Verify booking a new appointment with valid Patient, Provider, Date, Time, and Reason",User is logged in and on the Appointments page,"Patient: Hamza Tariq
+Provider: Dr. Faisal Hameed
+Date: 25/08/2026
+Time: 10:30 AM
+Reason for visit: Post-treatment follow-up","1. Navigate to 'Appointments' from the left sidebar
+2. Select 'Hamza Tariq' from the Patient dropdown
+3. Select 'Dr. Faisal Hameed' from Provider dropdown
+4. Select valid future Date and Time
+5. Enter 'Post-treatment follow-up' in Reason for visit
+6. Click 'Book appointment'",,"New appointment is added to the list sorted chronologically by date/time, and total scheduled count updates.",High,Positive,Yes
+A2,Appointment,Verify appointments list is automatically sorted chronologically by date and time,"Multiple appointments exist across different dates (e.g., 2026-08-18, 2026-08-19, 2026-08-20)",New booking on 2026-08-19 at 08:30 AM,"1. Book an appointment for 2026-08-19 at 08:30 AM
+2. Inspect the 'Appointments' list order",,The 08:30 appointment on 2026-08-19 appears immediately before the 09:30 appointment on 2026-08-19.,Medium,Positive,Yes
+A3,Appointment,Verify cancelling an existing Confirmed or Pending appointment,"User is on Appointments page
+Appointment for 'Zoya Khan' has status 'Pending' with a 'Cancel' action button",Appointment: Zoya Khan (2026-08-20 11:15),"1. Locate Zoya Khan's appointment row
+2. Click the 'Cancel' action button on the right side of the row",,"Appointment status badge changes to 'Cancelled', the 'Cancel' button is removed/disabled, and Dashboard scheduled count decreases.",High,Positive,Yes
+A4,Appointment,Verify booking an appointment without optional Reason for visit field,User is on Appointments page,"Patient: Sara Malik
+Provider: Dr. Sana Iqbal
+Date: 22/08/2026
+Time: 02:00 PM
+Reason for visit: (blank)","1. Select Patient, Provider, Date, and Time
+2. Leave 'Reason for visit' blank
+3. Click 'Book appointment'",,"Appointment is booked successfully with a default label (e.g., 'General consultation' or blank reason) without error.",Low,Positive,Yes
+A5,Appointment,Verify booking fails when Patient dropdown is left unselected ('Select a patient...'),User is on Appointments page,"Patient: Select a patient...
+Provider: Dr. Faisal Hameed
+Date: 25/08/2026
+Time: 11:00 AM","1. Leave Patient dropdown at default 'Select a patient...'
+2. Fill Provider, Date, Time, and Reason
+3. Click 'Book appointment'",,Booking is blocked and a validation message prompts the user to select a patient.,High,Negative,Yes
+A6,Appointment,Verify booking fails when Date or Time fields are left blank,User is on Appointments page,"Patient: Amina Raza
+Provider: Dr. Faisal Hameed
+Date: dd/mm/yyyy
+Time: --:-- --","1. Select Patient 'Amina Raza' and Provider
+2. Leave Date and/or Time blank
+3. Click 'Book appointment'",,Form validation prevents submission and highlights missing Date and Time fields.,High,Negative,Yes
+A7,Appointment,Verify booking an appointment in the past is prevented,User is on Appointments page,"Patient: Bilal Sheikh
+Provider: Dr. Sana Iqbal
+Date: 01/01/2020
+Time: 10:00 AM","1. Select Patient and Provider
+2. Enter a past date (01/01/2020) and time
+3. Click 'Book appointment'",,System rejects past dates and displays an error message ('Appointment date/time cannot be in the past').,Medium,Negative,No
+A8,Appointment,Verify double-booking conflict detection for the same Provider at the exact same Date and Time,Confirmed appointment already exists for 'Dr. Faisal Hameed' on '2026-08-19' at '09:30',"Patient: Hamza Tariq
+Provider: Dr. Faisal Hameed
+Date: 19/08/2026
+Time: 09:30 AM","1. Select Patient 'Hamza Tariq'
+2. Select 'Dr. Faisal Hameed'
+3. Select Date '19/08/2026' and Time '09:30 AM'
+4. Click 'Book appointment'",,System detects scheduling conflict for Dr. Faisal Hameed at 09:30 on 2026-08-19 and blocks/warns against double-booking.,High,Negative,No
